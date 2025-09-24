@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gerenciador de Leads
 
-## Getting Started
+Sistema moderno para gerenciamento de leads desenvolvido com Next.js 15, TypeScript, PostgreSQL e Prisma.
 
-First, run the development server:
+## 🚀 Funcionalidades
 
+- ✅ Cadastro de leads com validação completa
+- ✅ Listagem e filtros avançados
+- ✅ Importação e exportação CSV
+- ✅ Interface moderna e responsiva
+- ✅ Banco de dados PostgreSQL
+- ✅ Validação com Zod
+- ✅ Design system com Tailwind CSS
+
+## 🛠️ Tecnologias
+
+- **Frontend**: Next.js 15, React 18, TypeScript
+- **Styling**: Tailwind CSS, Lucide React Icons
+- **Backend**: Next.js API Routes
+- **Database**: PostgreSQL com Prisma ORM
+- **Validation**: Zod
+- **Forms**: React Hook Form
+
+## 📋 Pré-requisitos
+
+- Node.js 18+ 
+- PostgreSQL 12+
+- npm ou yarn
+
+## 🔧 Instalação
+
+1. Clone o repositório:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd lead-manager
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Instale as dependências:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Configure o banco de dados:
+```bash
+# Crie um arquivo .env na raiz do projeto
+DATABASE_URL="postgresql://username:password@localhost:5432/lead_manager?schema=public"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Configure o Prisma:
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-## Learn More
+5. Execute o projeto:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📊 Estrutura do Banco de Dados
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Tabela: leads
+- `id` (String, Primary Key)
+- `nome` (String, Required)
+- `celular` (String, Required)
+- `email` (String, Required)
+- `produto` (String, Optional)
+- `fonte` (String, Optional)
+- `assessoria` (String, Optional)
+- `status` (String, Default: 'Prospecção')
+- `observacao` (String, Optional)
+- `dataProspec` (DateTime, Default: now())
+- `createdAt` (DateTime, Default: now())
+- `updatedAt` (DateTime, Auto-updated)
 
-## Deploy on Vercel
+## 🎨 Design System
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+O projeto utiliza um design system moderno com:
+- Gradientes purple-to-cyan
+- Glass morphism effects
+- Animações suaves
+- Interface responsiva
+- Tema escuro elegante
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📱 Responsividade
+
+- Mobile-first approach
+- Breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px)
+- Componentes adaptáveis para todas as telas
+
+## 🔒 Validações
+
+- **Nome**: Mínimo 2 caracteres
+- **Celular**: Formato (99) 99999-9999
+- **Email**: Formato válido de email
+- **Campos opcionais**: Produto, Fonte, Assessoria, Observação
+
+## 📈 Funcionalidades Avançadas
+
+### Filtros
+- Busca por nome, email ou celular
+- Filtro por status
+- Filtro por período (data inicial/final)
+- Ordenação por data, nome ou status
+
+### Import/Export
+- Exportação em CSV com todos os dados
+- Importação de arquivos CSV
+- Validação de dados na importação
+- Tratamento de erros
+
+### Estatísticas
+- Total de leads
+- Leads por status
+- Cards informativos na dashboard
+
+## 🚀 Deploy
+
+### Vercel (Recomendado)
+1. Conecte seu repositório ao Vercel
+2. Configure as variáveis de ambiente
+3. Deploy automático
+
+### Docker
+```bash
+docker build -t lead-manager .
+docker run -p 3000:3000 lead-manager
+```
+
+## 🤝 Contribuição
+
+1. Fork o projeto
+2. Crie uma branch para sua feature
+3. Commit suas mudanças
+4. Push para a branch
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
+
+## 🆘 Suporte
+
+Para suporte, abra uma issue no repositório ou entre em contato.
+
+---
+
+Desenvolvido com ❤️ usando Next.js e TypeScript
